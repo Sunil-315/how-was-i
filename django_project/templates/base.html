@@ -22,11 +22,17 @@
             <a class="btn btn-ghost text-4xl font-bold" href="/">How Was I</a>
         </div>
         <div class="flex-none gap-4">
-            <a href=""
+            {% if user.is_authenticated %}
+            <span class="text-lg font-semibold">Welcome, {{ user.username }}!</span>
+            <a href="{% url 'accounts:logout' %}"
+                class="btn btn-outline btn-error text-xl btn-md font-semibold px-8 hover:scale-105 transition-transform shadow-md">Logout</a>
+            {% else %}
+            <a href="{% url 'accounts:login' %}"
                 class="btn btn-outline text-xl btn-primary btn-md font-semibold px-8 hover:scale-105 transition-transform shadow-md">Login</a>
-            <a href=""
+            <a href="{% url 'accounts:signup' %}"
                 class="btn btn-primary text-xl btn-md font-semibold px-8 hover:scale-105 transition-transform shadow-lg">Sign
                 Up</a>
+            {% endif %}
         </div>
     </div>
 

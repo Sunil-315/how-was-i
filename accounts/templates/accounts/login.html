@@ -1,0 +1,68 @@
+{% extends 'base.html' %}
+
+{% block title %}Login - How Was I{% endblock %}
+
+{% block content %}
+<div class="min-h-screen bg-base-200 flex items-center justify-center py-12 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-md w-full">
+        <!-- Login Card -->
+        <div class="card bg-base-100 shadow-2xl">
+            <div class="card-body">
+                <!-- Header -->
+                <div class="text-center mb-6">
+                    <h2
+                        class="text-4xl font-bold bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent">
+                        Welcome Back
+                    </h2>
+                    <p class="text-base-content/70 mt-2">Sign in to your account</p>
+                </div>
+
+                <!-- Login Form -->
+                <form method="POST" action="{% url 'accounts:login' %}" class="space-y-6">
+                    {% csrf_token %}
+
+                    <!-- Username Field -->
+                    <div class="form-control">
+                        <label class="label">
+                            <span class="label-text font-semibold">Username</span>
+                        </label>
+                        <input type="text" name="username" placeholder="Enter your username"
+                            class="input input-bordered input-primary w-full focus:input-primary" required />
+                    </div>
+
+                    <!-- Password Field -->
+                    <div class="form-control">
+                        <label class="label">
+                            <span class="label-text font-semibold">Password</span>
+                        </label>
+                        <input type="password" name="password" placeholder="Enter your password"
+                            class="input input-bordered input-primary w-full focus:input-primary" required />
+                        <label class="label">
+                            <a href="#" class="label-text-alt link link-hover link-primary">Forgot password?</a>
+                        </label>
+                    </div>
+
+                    <!-- Submit Button -->
+                    <div class="form-control mt-6">
+                        <button type="submit"
+                            class="btn btn-primary btn-lg w-full font-semibold text-lg hover:scale-105 transition-transform shadow-lg">
+                            Sign In
+                        </button>
+                    </div>
+                </form>
+
+                <!-- Divider -->
+                <div class="divider">OR</div>
+
+                <!-- Sign Up Link -->
+                <div class="text-center">
+                    <p class="text-base-content/70">
+                        Don't have an account?
+                        <a href="{% url 'accounts:signup' %}" class="link link-primary font-semibold">Sign up here</a>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

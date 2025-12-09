@@ -1,0 +1,101 @@
+{% extends 'base.html' %}
+
+{% block title %}Sign Up - How Was I{% endblock %}
+
+{% block content %}
+<div class="min-h-screen bg-base-200 flex items-center justify-center py-12 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-md w-full">
+        <!-- Signup Card -->
+        <div class="card bg-base-100 shadow-2xl">
+            <div class="card-body">
+                <!-- Header -->
+                <div class="text-center mb-6">
+                    <h2
+                        class="text-4xl font-bold bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent">
+                        Join Us Today
+                    </h2>
+                    <p class="text-base-content/70 mt-2">Create your account to get started</p>
+                </div>
+
+                <!-- Signup Form -->
+                <form method="POST" action="{% url 'accounts:signup' %}" class="space-y-6">
+                    {% csrf_token %}
+
+                    <!-- Username Field -->
+                    <div class="form-control">
+                        <label class="label">
+                            <span class="label-text font-semibold">{{ form.username.label }}</span>
+                        </label>
+                        {{ form.username }}
+                        {% if form.username.errors %}
+                        <label class="label">
+                            <span class="label-text-alt text-error">{{ form.username.errors.0 }}</span>
+                        </label>
+                        {% endif %}
+                        {% if form.username.help_text %}
+                        <label class="label">
+                            <span class="label-text-alt text-base-content/60">{{ form.username.help_text }}</span>
+                        </label>
+                        {% endif %}
+                    </div>
+
+                    <!-- Password Field -->
+                    <div class="form-control">
+                        <label class="label">
+                            <span class="label-text font-semibold">{{ form.password1.label }}</span>
+                        </label>
+                        {{ form.password1 }}
+                        {% if form.password1.errors %}
+                        <label class="label">
+                            <span class="label-text-alt text-error">{{ form.password1.errors.0 }}</span>
+                        </label>
+                        {% endif %}
+                        {% if form.password1.help_text %}
+                        <label class="label">
+                            <span class="label-text-alt text-base-content/60">{{ form.password1.help_text }}</span>
+                        </label>
+                        {% endif %}
+                    </div>
+
+                    <!-- Password Confirmation Field -->
+                    <div class="form-control">
+                        <label class="label">
+                            <span class="label-text font-semibold">{{ form.password2.label }}</span>
+                        </label>
+                        {{ form.password2 }}
+                        {% if form.password2.errors %}
+                        <label class="label">
+                            <span class="label-text-alt text-error">{{ form.password2.errors.0 }}</span>
+                        </label>
+                        {% endif %}
+                        {% if form.password2.help_text %}
+                        <label class="label">
+                            <span class="label-text-alt text-base-content/60">{{ form.password2.help_text }}</span>
+                        </label>
+                        {% endif %}
+                    </div>
+
+                    <!-- Submit Button -->
+                    <div class="form-control mt-6">
+                        <button type="submit"
+                            class="btn btn-primary btn-lg w-full font-semibold text-lg hover:scale-105 transition-transform shadow-lg">
+                            Create Account
+                        </button>
+                    </div>
+                </form>
+
+                <!-- Divider -->
+                <div class="divider">OR</div>
+
+                <!-- Login Link -->
+                <div class="text-center">
+                    <p class="text-base-content/70">
+                        Already have an account?
+                        <a href="{% url 'accounts:login' %}" class="link link-primary font-semibold">Sign in here</a>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

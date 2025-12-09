@@ -1,0 +1,90 @@
+{% extends 'base.html' %}
+
+{% block title %}Create Thread - How Was I{% endblock %}
+
+{% block content %}
+<div class="min-h-screen bg-base-200 flex items-center justify-center py-12 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-2xl w-full">
+        <!-- Create Thread Card -->
+        <div class="card bg-base-100 shadow-2xl">
+            <div class="card-body">
+                <!-- Header -->
+                <div class="text-center mb-6">
+                    <h2
+                        class="text-4xl font-bold bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent">
+                        Create Feedback Thread
+                    </h2>
+                    <p class="text-base-content/70 mt-2">Get anonymous feedback from your teammates</p>
+                </div>
+
+                <!-- Messages -->
+                {% if messages %}
+                {% for message in messages %}
+                <div
+                    class="alert {% if message.tags == 'error' %}alert-error{% elif message.tags == 'success' %}alert-success{% else %}alert-info{% endif %} mb-4">
+                    <span>{{ message }}</span>
+                </div>
+                {% endfor %}
+                {% endif %}
+
+                <!-- Create Thread Form -->
+                <form method="POST" action="{% url 'threads:create_thread' %}" class="space-y-6">
+                    {% csrf_token %}
+
+                    <!-- Feedback Field -->
+                    <div class="form-control">
+                        <label class="label">
+                            <span class="label-text font-semibold text-lg">What would you like feedback on?</span>
+                            <span class="label-text-alt text-base-content/60">Max 1000 characters</span>
+                        </label>
+                        <textarea name="feedback"
+                            placeholder="E.g., How was my presentation? What can I improve in my communication style?"
+                            class="textarea textarea-bordered textarea-primary h-40 text-base focus:textarea-primary resize-none"
+                            maxlength="1000" required></textarea>
+                    </div>
+
+                    <!-- Action Buttons -->
+                    <div class="flex gap-4 justify-end">
+                        <a href="{% url 'home' %}" class="btn btn-outline btn-lg font-semibold px-8">
+                            Cancel
+                        </a>
+                        <button type="submit"
+                            class="btn btn-primary btn-lg font-semibold px-8 hover:scale-105 transition-transform shadow-lg">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 mr-2" fill="none" viewBox="0 0 24 24"
+                                stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M12 4v16m8-8H4" />
+                            </svg>
+                            Create Thread
+                        </button>
+                    </div>
+                </form>
+
+                <!-- Info Cards -->
+                <div class="divider mt-8">How It Works</div>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-6">
+                    <div class="text-center p-4">
+                        <div class="w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-3">
+                            <span class="text-2xl font-bold text-primary">1</span>
+                        </div>
+                        <p class="text-sm text-base-content/70">Create your feedback thread</p>
+                    </div>
+                    <div class="text-center p-4">
+                        <div
+                            class="w-12 h-12 bg-secondary/10 rounded-full flex items-center justify-center mx-auto mb-3">
+                            <span class="text-2xl font-bold text-secondary">2</span>
+                        </div>
+                        <p class="text-sm text-base-content/70">Share with your team</p>
+                    </div>
+                    <div class="text-center p-4">
+                        <div class="w-12 h-12 bg-accent/10 rounded-full flex items-center justify-center mx-auto mb-3">
+                            <span class="text-2xl font-bold text-accent">3</span>
+                        </div>
+                        <p class="text-sm text-base-content/70">Receive anonymous feedback</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
