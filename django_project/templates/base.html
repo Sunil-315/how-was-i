@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="emerald">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}How Was I{% endblock %}</title>
+
+    <!-- TailwindCSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- DaisyUI CDN -->
+    <link href="https://cdn.jsdelivr.net/npm/daisyui@4.12.14/dist/full.min.css" rel="stylesheet" type="text/css" />
+
+    {% block extra_head %}{% endblock %}
+</head>
+
+<body>
+    <!-- Navbar -->
+    <div class="navbar bg-base-300 shadow-lg">
+        <div class="flex-1">
+            <a class="btn btn-ghost text-4xl font-bold" href="/">How Was I</a>
+        </div>
+        <div class="flex-none gap-4">
+            <a href=""
+                class="btn btn-outline text-xl btn-primary btn-md font-semibold px-8 hover:scale-105 transition-transform shadow-md">Login</a>
+            <a href=""
+                class="btn btn-primary text-xl btn-md font-semibold px-8 hover:scale-105 transition-transform shadow-lg">Sign
+                Up</a>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <main>
+        {% block content %}
+        {% endblock %}
+    </main>
+
+    <!-- Footer (Optional) -->
+    {% block footer %}
+    {% endblock %}
+
+    {% block extra_scripts %}{% endblock %}
+</body>
+
+</html>
